@@ -9,12 +9,12 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-mehedyk-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mehedyk/)
 [![CV](https://img.shields.io/badge/CV-PDF-f4f7fb?style=for-the-badge&logo=readdotcv&logoColor=0d1117&labelColor=f4f7fb&color=0d1117)](public/Mehedy_Kawser_CV.pdf)
 
-![Tests](https://img.shields.io/badge/tests-18_passing-34d399?style=flat-square&labelColor=0d1117)
+![Tests](https://img.shields.io/badge/tests-20_passing-34d399?style=flat-square&labelColor=0d1117)
 ![TypeScript](https://img.shields.io/badge/strict-TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=0d1117)
 ![No trackers](https://img.shields.io/badge/trackers-none-C6FF3D?style=flat-square&labelColor=0d1117)
 ![Last commit](https://img.shields.io/github/last-commit/mehedyk/portfolio?style=flat-square&labelColor=0d1117&color=C6FF3D)
 
-**[Live site](https://mehedy.netlify.app)** &nbsp;·&nbsp; **[Research site](https://liteforensicnetbymehedyk.vercel.app)** &nbsp;·&nbsp; **[Run it](#run-it)** &nbsp;·&nbsp; **[Environment](#environment)**
+**[Live site](https://mehedy.netlify.app)** &nbsp;·&nbsp; **[Research site](https://liteforensicnetbymehedyk.vercel.app)** &nbsp;·&nbsp; **[Run it](#run-it)**
 
 <img src=".github/assets/stats.svg" width="100%" alt="22 projects shipped · 3 hackathons · CGPA 3.50 · thesis AUC 0.997"/>
 
@@ -36,22 +36,22 @@ One outline of 48 points that *morphs* into a new shape in every section, flashe
 </td>
 <td width="33%" valign="top">
 
-**👻 &nbsp;A faceless ghost**<br/>
-Lives in the corner, drifts, shies away from your pointer, whispers *"ask me anything"*, and opens the AI chat when clicked. No eyes — on purpose.
+**👻 &nbsp;A faceless ghost + an AI button**<br/>
+The ghost is a toy: it drifts, shies away from your pointer, and flips with a *"boo!"* when poked. No eyes — on purpose. The AI chat lives behind a fixed **Ask AI** button.
 
 </td>
 <td width="33%" valign="top">
 
 **🔬 &nbsp;Research, front and centre**<br/>
-LiteForensicNet's metrics, findings and pipeline, with the thesis, slides and paper one click away.
+LiteForensicNet's metrics, findings and six-stage pipeline, linked straight to the research website.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-**🎬 &nbsp;A film for a footer**<br/>
-A full-height video scene with four moods. Videos load only when you get close; only the visible one plays.
+**🎬 &nbsp;A film for a footer (and the 404)**<br/>
+A full-height video scene with four moods — also the backdrop of the 404 page, which returns a real 404 status. Videos load only when needed; only the visible one plays.
 
 </td>
 <td valign="top">
@@ -103,9 +103,9 @@ Every shape is sampled along the same 48 angles, so moving between sections is a
 <td width="45%">
 
 - Drifts around the lower-right corner and leans into its own motion
-- Gets shy when the pointer comes close
+- Gets shy when the pointer comes close; poke it and it flips, says *"boo!"* and zips away
 - Parks beside the chat while you talk — it never leaves
-- Chat runs through a Netlify Function to Groq (`gpt-oss-120b` with fallbacks); if the API is down it answers from a built-in knowledge base
+- The chat itself sits behind a fixed **Ask AI** button: Groq via a Netlify Function (`gpt-oss-120b` with fallbacks), with a built-in knowledge base if the API is down
 
 → [`Ghost.tsx`](src/components/Ghost.tsx) · [`ChatAssistant.tsx`](src/components/ChatAssistant.tsx)
 
@@ -125,10 +125,7 @@ Every shape is sampled along the same 48 angles, so moving between sections is a
 
 <div align="center">
 
-[![Showcase](https://img.shields.io/badge/🌐_Showcase-open-C6FF3D?style=for-the-badge&labelColor=0d1117)](https://liteforensicnetbymehedyk.vercel.app)
-[![Thesis](https://img.shields.io/badge/📘_Thesis-PDF-f4f7fb?style=for-the-badge&labelColor=0d1117)](https://liteforensicnetbymehedyk.vercel.app/docs/thesis.pdf)
-[![Slides](https://img.shields.io/badge/🎤_Defense-slides-f4f7fb?style=for-the-badge&labelColor=0d1117)](https://liteforensicnetbymehedyk.vercel.app/docs/slides.pdf)
-[![Paper](https://img.shields.io/badge/📝_Paper-draft-f4f7fb?style=for-the-badge&labelColor=0d1117)](https://liteforensicnetbymehedyk.vercel.app/docs/paper.pdf)
+[![Research website](https://img.shields.io/badge/🌐_Research_website-liteforensicnetbymehedyk.vercel.app-C6FF3D?style=for-the-badge&labelColor=0d1117)](https://liteforensicnetbymehedyk.vercel.app)
 
 </div>
 
@@ -144,7 +141,7 @@ flowchart LR
     SPA -->|GET posts / testimonials| C[content function]
     SPA -->|POST contact form| K[contact function]
     SPA -->|POST chat| H[chat function]
-    A([Admin]) --> AD["/admin<br/>Clerk sign-in"] --> C & K
+    A([Admin]) --> AD["Admin panel<br/>Clerk sign-in"] --> C & K
     C & K --> DB[(MongoDB Atlas)]
     H --> G{{Groq API<br/>gpt-oss-120b → fallbacks}}
     subgraph Netlify
@@ -163,9 +160,9 @@ Type: **Bricolage Grotesque** (headings), **Fraunces** (serif accents), **Geist*
 |:--|:--|
 | 🧱 **Headers** | Strict CSP (no inline scripts), HSTS, `X-Frame-Options: DENY`, `nosniff`, tight `Permissions-Policy` — [`netlify.toml`](netlify.toml) |
 | ⚙️ **Functions** | Origin allow-list, body-size caps, input cleaning, per-IP rate limits, generic errors |
-| 🔑 **Admin** | Clerk session verified server-side + `ADMIN_USER_IDS` allow-list; `/admin` is `noindex` |
+| 🔑 **Admin** | Clerk session verified server-side against an allow-list of user IDs; the panel is `noindex` and not linked anywhere |
 | 🙈 **Client guard** | Right-click, DevTools / view-source / save shortcuts and image dragging off; the page blurs while docked DevTools are open — [`guard.ts`](src/lib/guard.ts) |
-| 📦 **Build** | No production source maps; secrets live only in Netlify env vars |
+| 📦 **Build** | No production source maps; secrets live only in the hosting provider's environment, never in the repo |
 
 > The client guard deters casual copying; it isn't a lock. The real protection is the server-side rows above.
 
@@ -179,7 +176,7 @@ Type: **Bricolage Grotesque** (headings), **Fraunces** (serif accents), **Geist*
 ```bash
 git clone https://github.com/mehedyk/portfolio.git && cd portfolio
 npm ci
-cp .env.example .env     # fill in what you have
+cp .env.example .env     # add your own keys
 npm run dev              # frontend → http://localhost:5173
 npx netlify dev          # frontend + functions → http://localhost:8888
 ```
@@ -190,21 +187,6 @@ npx netlify dev          # frontend + functions → http://localhost:8888
 | `npm run build` | Type-check, then production build into `dist/` |
 | `npm test` | Vitest — components and serverless functions |
 | `npm run typecheck` · `npm run lint` | Types · ESLint |
-
-<a id="environment"></a>
-<img src=".github/assets/title-env.svg" width="100%" alt="Environment"/>
-
-Set these in **Netlify → Site configuration → Environment variables** (and in a local `.env` for `netlify dev`).
-
-| Name | Where | Needed for |
-|:--|:--|:--|
-| `VITE_CLERK_PUBLISHABLE_KEY` | browser | `/admin` sign-in |
-| `CLERK_SECRET_KEY` | server | verifying admin sessions |
-| `ADMIN_USER_IDS` | server | who may use `/admin` |
-| `MONGODB_URI` · `MONGODB_DB` | server | contact messages, posts, testimonials |
-| `GROQ_API_KEY` | server | the ghost's chat |
-| `GROQ_MODEL` *(optional)* | server | put a preferred Groq model first |
-| `SITE_URL` | server | origin allow-list (`https://mehedy.netlify.app`) |
 
 <img src=".github/assets/title-structure.svg" width="100%" alt="Structure"/>
 
@@ -217,6 +199,7 @@ src/
 │  ├─ ChatAssistant.tsx  the chat it opens
 │  ├─ Logo.tsx           animated MK hexagon
 │  ├─ Footer.tsx         film footer
+│  ├─ FilmScene.tsx      the video scenes shared by the footer and the 404 page
 │  └─ CliTheme.tsx       the terminal theme
 ├─ data/                 profile · projects · research — single sources of truth
 ├─ config/site.ts        name, links, e-mail, CV path
