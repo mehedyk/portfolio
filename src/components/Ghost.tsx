@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * The resident ghost: a faceless wisp (no eyes, no mouth) that lives in the lower-right corner.
- * It drifts around its corner, leans into its own motion, shies away when the pointer gets close,
- * and whispers "ask me" now and then. Click it to open the chat; while the chat is open it parks
- * itself beside the panel and keeps floating — it never leaves the page.
+ * The resident ghost: a faceless wisp (no eyes, no mouth) — purely something to play with.
+ * It drifts around the lower-right corner (above the AI button), leans into its own motion,
+ * shies away when the pointer gets close, and when you poke it, it says "boo", does a flip and
+ * zips somewhere else. While the chat is open it parks beside the panel — it never leaves the page.
  */
 const SIZE = 74;
 
-export const Ghost = ({ open, onOpen }: { open: boolean; onOpen: () => void }) => {
+const DEFAULT_WHISPERS = ['boo.', 'poke me', 'still here', 'try the AI button ↓'];
+
+export const Ghost = ({ open, whispers = DEFAULT_WHISPERS }: { open: boolean; whispers?: string[] }) => {
   const wrapRef = useRef<HTMLDivElement>(null);
-  const [whisper, setWhisper] = useState(false);
+  const [whisper, setWhisper] = useState('');
+  const [poked, setPoked] = useState(0);
+  const zipRef = useRef(false);
   const openRef = useRef(open);
   openRef.current = open;
 
@@ -23,7 +27,8 @@ export const Ghost = ({ open, onOpen }: { open: boolean; onOpen: () => void }) =
       const small = w < 640;
       return {
         minX: small ? w - SIZE - 18 : Math.max(w - 340, w * 0.62), maxX: w - SIZE - 22,
-        minY: small ? h - SIZE - 22 : h - 300, maxY: h - SIZE - 22,
+        // stay above the fixed AI button in the corner
+        minY: small ? h - SIZE * 2 - 110 : h - 380, maxY: h - SIZE * 1.2 - 96,
       };
     };
     const z0 = zone();
@@ -44,9 +49,12 @@ export const Ghost = ({ open, onOpen }: { open: boolean; onOpen: () => void }) =
         // Park to the left of the chat panel (or above it on phones).
         const small = innerWidth < 640;
         goal = small ? { x: innerWidth - SIZE - 24, y: innerHeight * 0.2 - SIZE } : { x: innerWidth - 380 - 20 - SIZE - 12, y: innerHeight - 140 };
+      } else if (zipRef.current) {
+        zipRef.current = false;
+        pick(); vel.x += (goal.x - pos.x) * 0.06; vel.y += (goal.y - pos.y) * 0.06; nextPick = now + 4000;
       } else if (!reduced && !touch && now > nextPick) {
         pick(); nextPick = now + 3500 + Math.random() * 3500;
-      } else if (reduced || touch) {
+      } else if ((reduced || touch) && now > nextPick) {
         goal = { x: z.maxX, y: z.maxY };
       }
 
@@ -74,22 +82,37 @@ export const Ghost = ({ open, onOpen }: { open: boolean; onOpen: () => void }) =
 
   // Whisper "ask me" a few seconds after arrival, then every so often (never while chatting).
   useEffect(() => {
-    if (open) { setWhisper(false); return; }
+    if (open) { setWhisper(''); return; }
     let hide = 0;
-    const show = () => { setWhisper(true); hide = window.setTimeout(() => setWhisper(false), 3800); };
+    const LINES = whispers;
+    let n = 0;
+    const show = () => { setWhisper(LINES[n++ % LINES.length]); hide = window.setTimeout(() => setWhisper(''), 3200); };
     const first = window.setTimeout(show, 4000);
     const every = window.setInterval(show, 26000);
     return () => { clearTimeout(first); clearInterval(every); clearTimeout(hide); };
-  }, [open]);
+  }, [open, whispers]);
+
+  const poke = () => {
+    const BOO = ['boo!', 'hey!', 'whoosh', 'hehe', 'catch me'];
+    setPoked((p) => p + 1);
+    setWhisper(BOO[Math.floor(Math.random() * BOO.length)]);
+    zipRef.current = true;
+    window.setTimeout(() => setWhisper(''), 1400);
+  };
 
   return (
     <div ref={wrapRef} className="ghost-wrap" style={{ width: SIZE, height: SIZE * 1.2 }}>
-      <span className={`ghost-whisper ${whisper ? 'is-on' : ''}`} aria-hidden="true">ask me anything</span>
+      <span className={`ghost-whisper ${whisper ? 'is-on' : ''}`} aria-hidden="true">{whisper}</span>
       {open ? (
         <div className="ghost-body" aria-hidden="true"><GhostSvg /></div>
       ) : (
-        <button type="button" className="ghost-body" onClick={onOpen} aria-label="Open chat" data-cursor-label="boo, ask me">
-          <GhostSvg />
+        <button
+          type="button" className="ghost-body" onClick={poke}
+          aria-label="Poke the ghost" data-cursor-label="poke"
+        >
+          <span key={poked} className={poked ? 'ghost-flip' : ''} style={{ display: 'block', width: '100%', height: '100%' }}>
+            <GhostSvg />
+          </span>
         </button>
       )}
       <span className="ghost-shadow" aria-hidden="true" />
