@@ -1,10 +1,8 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ArrowUpRight, FileText, Presentation, ScrollText, FlaskConical } from 'lucide-react';
+import { ArrowUpRight, Globe, FlaskConical } from 'lucide-react';
 import { THESIS, OTHER_RESEARCH } from '@/data/research';
 import { useTranslation } from '@/hooks/useTranslation';
-
-const DOC_ICONS = [FileText, Presentation, ScrollText];
 
 export const Research = () => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.05 });
@@ -103,27 +101,22 @@ export const Research = () => {
             </ol>
           </div>
 
-          {/* Documents */}
-          <div className="relative mt-10 grid gap-3 sm:grid-cols-3">
-            {THESIS.docs.map((d, i) => {
-              const Icon = DOC_ICONS[i] ?? FileText;
-              return (
-                <a
-                  key={d.label} href={d.href} target="_blank" rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-2xl border border-border bg-background/50 p-4 transition-colors hover:border-primary"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-medium">{d.label} <span className="font-mono text-xs text-muted-foreground">PDF</span></span>
-                    <span className="block truncate text-xs text-muted-foreground">{d.note}</span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
-                </a>
-              );
-            })}
-          </div>
+          {/* The research website is the one place to read everything */}
+          <a
+            href={THESIS.site} target="_blank" rel="noopener noreferrer"
+            className="group relative mt-10 flex items-center justify-between gap-4 rounded-2xl border border-primary/40 bg-primary/5 p-5 transition-colors hover:bg-primary hover:text-primary-foreground"
+          >
+            <span className="flex items-center gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary group-hover:bg-primary-foreground/15 group-hover:text-primary-foreground">
+                <Globe className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block font-medium">{t('research.visitSite')}</span>
+                <span className="block font-mono text-xs opacity-70">{THESIS.site.replace('https://', '')}</span>
+              </span>
+            </span>
+            <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
         </motion.article>
 
         {/* ── Other research ── */}
