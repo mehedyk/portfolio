@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="120" viewBox="0 0 1200 120">
+  <style>.w1{animation:w 9s ease-in-out infinite}.w2{animation:w 12s ease-in-out infinite reverse}@keyframes w{50%{transform:translateX(-60px)}}</style>
+  <path class="w2" d="M-100 70 Q 150 30 400 70 T 900 70 T 1400 70 V120 H-100Z" fill="#c6ff3d" fill-opacity=".08"/>
+  <path class="w1" d="M-100 82 Q 200 52 500 82 T 1100 82 T 1500 82 V120 H-100Z" fill="#c6ff3d" fill-opacity=".14"/>
+  <text x="600" y="110" text-anchor="middle" font-family="'JetBrains Mono',Consolas,monospace" font-size="12" fill="#8b98a5">built and written by S.M. Mehedy Kawser · Dhaka</text>
+</svg>
