@@ -4,25 +4,27 @@ dist
 dist-ssr
 .netlify
 
-# Secrets — NEVER commit real values (.env.example IS committed: it documents the names only)
+# Secrets — never commit real values (.env.example IS committed: it documents the names only)
 .env
 .env.local
 .env.*.local
 
-# Logs & editors
+# Old versions, experiments and private notes — kept on this machine only
+_archive/
+
+# Local binaries, previews and app-saved screenshots
+*.exe
+.preview-*
+Claude outputs/
+
+# Logs, editors, OS
 logs
 *.log
 npm-debug.log*
+coverage
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
 *.sw?
-coverage
-
-# Private notes & guides — kept on my machine, never published
-docs/
-legacy-v3/
-SECURITY_NOTES.md
-SETUP_AND_DEPLOY.md
 *.private.md

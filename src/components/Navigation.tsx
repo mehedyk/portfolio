@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Code2, Github, Linkedin, FileDown } from 'lucide-react';
+import { Menu, X, Github, Linkedin, FileDown } from 'lucide-react';
+import { Logo } from './Logo';
+import { useContent } from '@/hooks/useContent';
 import { SiFacebook, SiCodeforces, SiLeetcode } from 'react-icons/si';
 import { SITE } from '@/config/site';
 import { Button } from '@/components/ui/button';
@@ -9,11 +11,12 @@ import { ThemeCurtainToggle } from './ThemeCurtainToggle';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { useTranslation } from '@/hooks/useTranslation';
 
-const navItems = [
+const ALL_ITEMS = [
   { id: 'about', labelKey: 'nav.about' },
   { id: 'timeline', labelKey: 'nav.timeline' },
   { id: 'skills', labelKey: 'nav.skills' },
   { id: 'projects', labelKey: 'nav.projects' },
+  { id: 'research', labelKey: 'nav.research' },
   { id: 'services', labelKey: 'nav.services' },
   { id: 'blog', labelKey: 'nav.blog' },
   { id: 'testimonials', labelKey: 'nav.testimonials' },
@@ -23,6 +26,11 @@ const navItems = [
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { t } = useTranslation();
+  // Blog and testimonials only get a nav link once they have something in them.
+  const posts = useContent('posts').data;
+  const quotes = useContent('testimonials').data;
+  const navItems = ALL_ITEMS.filter((i) =>
+    (i.id !== 'blog' || !!posts?.length) && (i.id !== 'testimonials' || !!quotes?.length));
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -48,16 +56,18 @@ export const Navigation = () => {
       >
         <div className="flex items-center justify-between">
           {/* Left: Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center gap-2 cursor-pointer"
+          <button
+            type="button"
+            className="flex items-center gap-2.5"
             onClick={() => scrollToSection('hero')}
+            aria-label="Back to top"
+            data-cursor-label="Top"
           >
-            <Code2 className="h-5 w-5 text-primary" aria-hidden="true" />
-            <span className="font-heading text-lg">
-              {SITE.shortName}<span className="text-muted-foreground">.dev</span>
+            <Logo size={30} />
+            <span className="font-heading text-lg leading-none tracking-tight">
+              {SITE.shortName}<span className="text-muted-foreground font-normal"> Kawser</span>
             </span>
-          </motion.div>
+          </button>
 
           {/* Center: Desktop Nav Links */}
           <div className="hidden xl:flex items-center gap-6">
@@ -68,7 +78,7 @@ export const Navigation = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.05 }}
                 onClick={() => scrollToSection(item.id)}
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors relative group font-mono"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors relative group"
               >
                 {t(item.labelKey)}
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />

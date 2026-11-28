@@ -15,6 +15,9 @@ export const SITE = {
   //    Swap this for a personal address before then — it's the only place to change.
   email: 'kawser2305341202@diu.edu.bd',
 
+  /** LiteForensicNet thesis showcase (Vercel). */
+  researchUrl: 'https://liteforensicnetbymehedyk.vercel.app',
+
   cvUrl: '/Mehedy_Kawser_CV.pdf',
   cvFileName: 'Mehedy_Kawser_CV.pdf',
 

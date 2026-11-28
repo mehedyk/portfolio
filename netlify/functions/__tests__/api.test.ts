@@ -112,4 +112,17 @@ describe('chat', () => {
     expect(await res.text()).not.toContain('gsk_test');
     vi.unstubAllGlobals();
   });
+  it('falls through to the next model when one is retired', async () => {
+    process.env.GROQ_API_KEY = 'gsk_test';
+    const fetchSpy = vi.fn()
+      .mockResolvedValueOnce(new Response('{"error":{"code":"model_not_found"}}', { status: 404 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ choices: [{ message: { content: 'Still here.' } }] })));
+    vi.stubGlobal('fetch', fetchSpy);
+    const res = await chat(post('/c', { messages: [{ role: 'user', content: 'hi' }] }));
+    expect(await res.json()).toEqual({ reply: 'Still here.' });
+    const models = fetchSpy.mock.calls.map((c) => JSON.parse((c[1] as RequestInit).body as string).model);
+    expect(models[0]).not.toBe(models[1]);
+    expect(models).not.toContain('llama-3.3-70b-versatile');
+    vi.unstubAllGlobals();
+  });
 });

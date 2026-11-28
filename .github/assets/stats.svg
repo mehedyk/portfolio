@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="180" viewBox="0 0 1200 180" role="img" aria-label="22 projects, 3 hackathons, CGPA 3.50, thesis AUC 0.997">
+<rect width="1200" height="180" rx="20" fill="#0d1117"/><g transform="translate(24 24)"><rect width="273" height="132" rx="16" fill="#161b22" stroke="#30363d"/>
+<text x="22" y="62" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#f4f7fb" opacity="0">22<animate attributeName="opacity" from="0" to="1" begin="0.2s" dur=".6s" fill="freeze"/><animate attributeName="y" from="76" to="62" begin="0.2s" dur=".6s" fill="freeze"/></text>
+<text x="22" y="88" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="14" fill="#8b98a5">projects shipped</text>
+<rect x="22" y="106" width="229" height="6" rx="3" fill="#232a33"/>
+<rect x="22" y="106" width="0" height="6" rx="3" fill="#c6ff3d"><animate attributeName="width" from="0" to="202" begin="0.4s" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/></rect></g><g transform="translate(315 24)"><rect width="273" height="132" rx="16" fill="#161b22" stroke="#30363d"/>
+<text x="22" y="62" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#f4f7fb" opacity="0">3<animate attributeName="opacity" from="0" to="1" begin="0.38s" dur=".6s" fill="freeze"/><animate attributeName="y" from="76" to="62" begin="0.38s" dur=".6s" fill="freeze"/></text>
+<text x="22" y="88" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="14" fill="#8b98a5">hackathons &amp; competitions</text>
+<rect x="22" y="106" width="229" height="6" rx="3" fill="#232a33"/>
+<rect x="22" y="106" width="0" height="6" rx="3" fill="#c6ff3d"><animate attributeName="width" from="0" to="137" begin="0.5800000000000001s" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/></rect></g><g transform="translate(606 24)"><rect width="273" height="132" rx="16" fill="#161b22" stroke="#30363d"/>
+<text x="22" y="62" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#f4f7fb" opacity="0">3.50<animate attributeName="opacity" from="0" to="1" begin="0.56s" dur=".6s" fill="freeze"/><animate attributeName="y" from="76" to="62" begin="0.56s" dur=".6s" fill="freeze"/></text>
+<text x="22" y="88" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="14" fill="#8b98a5">CGPA out of 4.00</text>
+<rect x="22" y="106" width="229" height="6" rx="3" fill="#232a33"/>
+<rect x="22" y="106" width="0" height="6" rx="3" fill="#c6ff3d"><animate attributeName="width" from="0" to="200" begin="0.76s" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/></rect></g><g transform="translate(897 24)"><rect width="273" height="132" rx="16" fill="#161b22" stroke="#30363d"/>
+<text x="22" y="62" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#c6ff3d" opacity="0">0.997<animate attributeName="opacity" from="0" to="1" begin="0.74s" dur=".6s" fill="freeze"/><animate attributeName="y" from="76" to="62" begin="0.74s" dur=".6s" fill="freeze"/></text>
+<text x="22" y="88" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="14" fill="#8b98a5">thesis AUC, unseen scenes</text>
+<rect x="22" y="106" width="229" height="6" rx="3" fill="#232a33"/>
+<rect x="22" y="106" width="0" height="6" rx="3" fill="#c6ff3d"><animate attributeName="width" from="0" to="228" begin="0.94s" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.22 1 0.36 1"/></rect></g></svg>

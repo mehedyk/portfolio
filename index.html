@@ -3,10 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>S.M. Mehedy Kawser — Software Engineering Student & Full-Stack Developer</title>
-    <meta name="description" content="Final-year Software Engineering student at Daffodil International University building full-stack web apps with React, TypeScript and Node.js. Projects, CV and contact." />
+    <title>S.M. Mehedy Kawser (mehedyk) — Full-Stack Developer & Deepfake-Detection Researcher</title>
+    <meta name="description" content="S.M. Mehedy Kawser (Mehedy Kawser, mehedyk) is a final-year Software Engineering student at Daffodil International University, Dhaka. Full-stack developer (React, TypeScript, Node.js) and author of LiteForensicNet, a lightweight deepfake detector. Projects, research, CV and contact." />
+    <meta name="keywords" content="Mehedy Kawser, S.M. Mehedy Kawser, Mehedy, mehedyk, Mahdi Kawser, Kawser DIU, Daffodil International University, software engineer Bangladesh, full-stack developer Dhaka, LiteForensicNet, deepfake detection" />
     <meta name="author" content="S.M. Mehedy Kawser" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <!-- Google Search Console: paste your verification code here (Settings → Ownership verification → HTML tag) -->
+    <!-- <meta name="google-site-verification" content="PASTE_CODE_HERE" /> -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="theme-color" content="#0b0f14" />
     <link rel="canonical" href="https://mehedy.netlify.app/" />
@@ -19,10 +23,18 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Identity links (help search engines connect this site to the same person elsewhere) -->
+    <link rel="me" href="https://github.com/mehedyk" />
+    <link rel="me" href="https://www.linkedin.com/in/mehedyk/" />
+    <link rel="author" href="https://mehedy.netlify.app/" />
+
     <!-- Open Graph / Twitter -->
-    <meta property="og:title" content="S.M. Mehedy Kawser — Software Engineering Student & Full-Stack Developer" />
-    <meta property="og:description" content="Full-stack web apps with React, TypeScript and Node.js. Projects, CV and contact." />
-    <meta property="og:type" content="website" />
+    <meta property="og:title" content="S.M. Mehedy Kawser — Full-Stack Developer & Deepfake-Detection Researcher" />
+    <meta property="og:description" content="Full-stack web apps with React, TypeScript and Node.js, and LiteForensicNet — a 50.7K-parameter deepfake detector. Projects, research, CV and contact." />
+    <meta property="og:type" content="profile" />
+    <meta property="profile:first_name" content="Mehedy" />
+    <meta property="profile:last_name" content="Kawser" />
+    <meta property="profile:username" content="mehedyk" />
     <meta property="og:url" content="https://mehedy.netlify.app/" />
     <meta property="og:site_name" content="Mehedy Kawser" />
     <meta property="og:locale" content="en_US" />
@@ -32,7 +44,7 @@
     <meta property="og:image:alt" content="S.M. Mehedy Kawser — Software Engineering Student, Full-Stack Developer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="S.M. Mehedy Kawser — Software Engineering Student" />
-    <meta name="twitter:description" content="Full-stack web apps with React, TypeScript and Node.js. Projects, CV and contact." />
+    <meta name="twitter:description" content="Full-stack developer and author of LiteForensicNet, a lightweight deepfake detector. Projects, research, CV and contact." />
     <meta name="twitter:image" content="https://mehedy.netlify.app/images/og-card.jpg" />
     <meta name="twitter:creator" content="@MahdiKawser" />
 
@@ -40,26 +52,90 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "S.M. Mehedy Kawser",
-      "url": "https://mehedy.netlify.app/",
-      "image": "https://mehedy.netlify.app/images/og-card.jpg",
-      "jobTitle": "Software Engineering Student",
-      "affiliation": { "@type": "EducationalOrganization", "name": "Daffodil International University" },
-      "sameAs": [
-        "https://github.com/mehedyk",
-        "https://www.linkedin.com/in/mehedyk/",
-        "https://codeforces.com/profile/mehedyk",
-        "https://leetcode.com/u/mehedyk/"
-      ],
-      "knowsAbout": ["React", "TypeScript", "Node.js", "MongoDB", "Full-Stack Development"]
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://mehedy.netlify.app/#person",
+          "name": "S.M. Mehedy Kawser",
+          "alternateName": ["Mehedy Kawser", "S. M. Mehedy Kawser", "Mehedy", "mehedyk", "Mahdi Kawser"],
+          "givenName": "Mehedy",
+          "familyName": "Kawser",
+          "url": "https://mehedy.netlify.app/",
+          "image": "https://mehedy.netlify.app/images/og-card.jpg",
+          "jobTitle": "Software Engineering Student & Full-Stack Developer",
+          "description": "Final-year B.Sc. Software Engineering student at Daffodil International University and author of LiteForensicNet, a lightweight deepfake detector.",
+          "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "Daffodil International University", "url": "https://daffodilvarsity.edu.bd/" },
+            { "@type": "EducationalOrganization", "name": "Notre Dame College, Mymensingh" }
+          ],
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "Daffodil International University" },
+          "sameAs": [
+            "https://github.com/mehedyk",
+            "https://www.linkedin.com/in/mehedyk/",
+            "https://codeforces.com/profile/mehedyk",
+            "https://leetcode.com/u/mehedyk/",
+            "https://www.hackerrank.com/profile/mehedyk",
+            "https://x.com/MahdiKawser",
+            "https://liteforensicnetbymehedyk.vercel.app/"
+          ],
+          "knowsAbout": ["React", "TypeScript", "Node.js", "MongoDB", "Supabase", "Full-Stack Development", "Secure Software Development", "Deepfake Detection", "Digital Image Forensics", "Convolutional Neural Networks"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://mehedy.netlify.app/#website",
+          "url": "https://mehedy.netlify.app/",
+          "name": "Mehedy Kawser",
+          "alternateName": ["S.M. Mehedy Kawser — Portfolio", "mehedyk"],
+          "inLanguage": ["en", "bn"],
+          "publisher": { "@id": "https://mehedy.netlify.app/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://mehedy.netlify.app/#profile",
+          "url": "https://mehedy.netlify.app/",
+          "name": "S.M. Mehedy Kawser — Portfolio",
+          "isPartOf": { "@id": "https://mehedy.netlify.app/#website" },
+          "mainEntity": { "@id": "https://mehedy.netlify.app/#person" },
+          "dateModified": "2026-11-29"
+        },
+        {
+          "@type": "Thesis",
+          "name": "A Lightweight CNN with Forensic Cue Features for Deepfake Detection",
+          "alternateName": "LiteForensicNet",
+          "url": "https://liteforensicnetbymehedyk.vercel.app/",
+          "author": { "@id": "https://mehedy.netlify.app/#person" },
+          "inSupportOf": "B.Sc. in Software Engineering",
+          "sourceOrganization": { "@type": "CollegeOrUniversity", "name": "Daffodil International University" },
+          "datePublished": "2026",
+          "about": ["Deepfake detection", "Error level analysis", "Shortcut learning", "Lightweight CNN"],
+          "abstract": "A 50.7K-parameter CNN that reads four forensic cues (error level analysis, SRM noise residual, blending boundary, block-DCT energy) and reached 0.997 mean video AUC on four unseen fake scenes after a dataset audit removed a bitrate shortcut."
+        }
+      ]
     }
     </script>
   </head>
 
   <body>
-    <div id="root"></div>
-    <noscript>This portfolio needs JavaScript. You can still find me at github.com/mehedyk and linkedin.com/in/mehedyk.</noscript>
+    <!--
+      Crawler-visible summary. React replaces everything inside #root when the app starts,
+      so visitors never see this, but search engines and link previews read real content
+      instead of an empty page.
+    -->
+    <div id="root">
+      <main style="max-width:760px;margin:0 auto;padding:48px 20px;font-family:system-ui,sans-serif;color:#e8edf2;background:#12161d">
+        <h1>S.M. Mehedy Kawser — Full-Stack Developer &amp; Deepfake-Detection Researcher</h1>
+        <p>Hi, I'm Mehedy Kawser (mehedyk), a final-year B.Sc. Software Engineering student at Daffodil International University in Dhaka, Bangladesh (CGPA 3.50, graduating December 2026). I build full-stack web apps with React, TypeScript and Node.js.</p>
+        <h2>Research: LiteForensicNet</h2>
+        <p>My undergraduate thesis, <a href="https://liteforensicnetbymehedyk.vercel.app/">LiteForensicNet — A Lightweight CNN with Forensic Cue Features for Deepfake Detection</a>, supervised by Afsana Begum, is a 50.7K-parameter network that reads error level analysis, an SRM noise residual, a blending boundary and block-DCT energy instead of colour. After an audit removed a bitrate shortcut from the dataset, it reached 0.997 mean video AUC on four unseen fake scenes.</p>
+        <h2>Projects</h2>
+        <p>Portfolio Maker (SaaS), Sirr (end-to-end encrypted chat), Fard Vault (zero-knowledge password manager), LandTech fraud detection, Prohori (mobile-wallet scam shield), Numerical Analysis Workbench, JomiMap and more.</p>
+        <h2>Recognition</h2>
+        <p>DIU AI Project Competition 2026 (final round), AI Dev Fest 2026 Certificate of Appreciation, LandTech Innovation Hackathon 2026.</p>
+        <p><a href="https://github.com/mehedyk">GitHub</a> · <a href="https://www.linkedin.com/in/mehedyk/">LinkedIn</a> · <a href="/Mehedy_Kawser_CV.pdf">CV (PDF)</a></p>
+      </main>
+    </div>
+    <noscript>This portfolio needs JavaScript for the full experience. The summary above, my GitHub (github.com/mehedyk) and LinkedIn (linkedin.com/in/mehedyk) work without it.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

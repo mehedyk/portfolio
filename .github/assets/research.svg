@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="LiteForensicNet: 0.997 mean AUC on unseen scenes with 50.7K parameters">
+  <style>
+    .t{font-family:'Segoe UI','Inter',Arial,sans-serif}.m{font-family:'JetBrains Mono',Consolas,monospace}.s{font-family:Georgia,serif;font-style:italic}
+    .bar{transform-origin:left;transform:scaleX(0);animation:grow 1.4s cubic-bezier(.22,1,.36,1) forwards}
+    .b2{animation-delay:.15s}.b3{animation-delay:.3s}.b4{animation-delay:.45s}
+    .n{opacity:0;animation:in .6s ease forwards}.n2{animation-delay:.2s}.n3{animation-delay:.4s}.n4{animation-delay:.6s}
+    @keyframes grow{to{transform:scaleX(1)}}@keyframes in{to{opacity:1}}
+  </style>
+  <rect width="1200" height="300" rx="22" fill="#0d1117" stroke="#30363d"/>
+  <text class="m" x="40" y="52" font-size="13" fill="#c6ff3d" letter-spacing="3">UNDERGRADUATE THESIS · DIU · 2026</text>
+  <text class="t" x="40" y="96" font-size="34" font-weight="700" fill="#f4f7fb">LiteForensicNet</text>
+  <text class="s" x="300" y="96" font-size="21" fill="#9aa6b2">a lightweight CNN with forensic cue features for deepfake detection</text>
+
+  <g class="t">
+    <g class="n"><text x="40" y="168" font-size="44" font-weight="700" fill="#c6ff3d">0.997</text><text x="40" y="192" font-size="14" fill="#9aa6b2">mean video AUC, unseen scenes</text></g>
+    <g class="n n2"><text x="330" y="168" font-size="44" font-weight="700" fill="#f4f7fb">50.7K</text><text x="330" y="192" font-size="14" fill="#9aa6b2">parameters (0.017% of GenD)</text></g>
+    <g class="n n3"><text x="620" y="168" font-size="44" font-weight="700" fill="#f4f7fb">522</text><text x="620" y="192" font-size="14" fill="#9aa6b2">videos after the audit</text></g>
+    <g class="n n4"><text x="880" y="168" font-size="44" font-weight="700" fill="#f4f7fb">0.97 → 0.512</text><text x="880" y="192" font-size="14" fill="#9aa6b2">bitrate shortcut, removed</text></g>
+  </g>
+
+  <g class="m" font-size="12" fill="#9aa6b2">
+    <text x="40" y="232">cues-only</text><rect x="140" y="222" width="1000" height="12" rx="6" fill="#1c232c"/><rect class="bar" x="140" y="222" width="997" height="12" rx="6" fill="#c6ff3d"/>
+    <text x="40" y="256">EfficientNet</text><rect x="140" y="246" width="1000" height="12" rx="6" fill="#1c232c"/><rect class="bar b2" x="140" y="246" width="844" height="12" rx="6" fill="#5b6b7b"/>
+    <text x="40" y="280">RGB + cues</text><rect x="140" y="270" width="1000" height="12" rx="6" fill="#1c232c"/><rect class="bar b3" x="140" y="270" width="570" height="12" rx="6" fill="#5b6b7b"/>
+  </g>
+</svg>

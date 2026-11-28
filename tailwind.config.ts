@@ -15,9 +15,12 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['Orbitron', 'Space Grotesk Variable', 'sans-serif'],
-        body: ['JetBrains Mono Variable', 'monospace'],
-        ui: ['Space Grotesk Variable', 'sans-serif'],
+        heading: ['Bricolage Grotesque Variable', 'Geist Variable', 'system-ui', 'sans-serif'],
+        serif: ['Fraunces Variable', 'Georgia', 'serif'],
+        body: ['Geist Variable', 'system-ui', 'sans-serif'],
+        ui: ['Geist Variable', 'system-ui', 'sans-serif'],
+        sans: ['Geist Variable', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono Variable', 'Geist Mono Variable', 'ui-monospace', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
