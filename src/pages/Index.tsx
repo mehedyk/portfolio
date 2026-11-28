@@ -6,6 +6,7 @@ import { About } from '@/components/sections/About';
 import { Timeline } from '@/components/sections/Timeline';
 import { Skills } from '@/components/sections/Skills';
 import { Projects } from '@/components/sections/Projects';
+import { Research } from '@/components/sections/Research';
 import { Services } from '@/components/sections/Services';
 import { Blog } from '@/components/sections/Blog';
 import { Testimonials } from '@/components/sections/Testimonials';
@@ -15,14 +16,11 @@ import { Footer } from '@/components/Footer';
 import { EasterEgg } from '@/components/EasterEgg';
 import { ScrollProgress } from '@/components/ScrollProgress';
 import { Preloader } from '@/components/Preloader';
-import { LanguageSelector } from '@/components/LanguageSelector';
-import { CursorTrail } from '@/components/CursorTrail';
-import { CursorEffects } from '@/components/CursorEffects';
-import { CursorEffectsPanel } from '@/components/CursorEffectsPanel';
+import { SmartCursor } from '@/components/SmartCursor';
 import { CliTheme } from '@/components/CliTheme';
-import { GhostChatbot } from '@/components/GhostChatbot';
+import { ChatAssistant } from '@/components/ChatAssistant';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
-import { LumoraShowcase } from '@/components/LumoraShowcase';
+import { useContent } from '@/hooks/useContent';
 
 const Index = () => {
   const { theme } = useThemeStore();
@@ -36,6 +34,10 @@ const Index = () => {
       return false;
     }
   });
+
+  // Empty sections are hidden instead of showing "coming soon" boxes.
+  const hasPosts = !!useContent('posts').data?.length;
+  const hasQuotes = !!useContent('testimonials').data?.length;
 
   useEffect(() => {
     if (!isLoading) return;
@@ -64,40 +66,31 @@ const Index = () => {
         /* ── CLI Theme: full terminal takeover ── */
         <div className="h-screen w-screen overflow-hidden">
           <CliTheme />
-          <div style={{ display: 'none' }}>
-            <Hero /><About /><Timeline /><Skills />
-            <Projects /><Services /><Blog /><Testimonials /><Contact />
-          </div>
           <CommandPalette />
           <EasterEgg />
-          <LanguageSelector />
-          <CursorEffectsPanel />
-          <ErrorBoundary label="CursorEffects" fallback={null}><CursorEffects /></ErrorBoundary>
-          <ErrorBoundary label="GhostChatbot" fallback={null}><GhostChatbot /></ErrorBoundary>
+          <ErrorBoundary label="ChatAssistant" fallback={null}><ChatAssistant /></ErrorBoundary>
         </div>
       ) : (
-        /* ── Normal themes ── */
         <div className="min-h-screen bg-background text-foreground">
           <ScrollProgress />
           <Navigation />
-          <Hero />
-          <About />
-          <Timeline />
-          <Skills />
-          <Projects />
-          <Services />
-          <Blog />
-          <Testimonials />
-          <Contact />
+          <main>
+            <Hero />
+            <About />
+            <Timeline />
+            <Skills />
+            <Projects />
+            <Research />
+            <Services />
+            {hasPosts && <Blog />}
+            {hasQuotes && <Testimonials />}
+            <Contact />
+          </main>
           <Footer />
-          <ErrorBoundary label="Lumora" fallback={null}><LumoraShowcase /></ErrorBoundary>
           <CommandPalette />
           <EasterEgg />
-          <LanguageSelector />
-          <ErrorBoundary label="CursorTrail" fallback={null}><CursorTrail /></ErrorBoundary>
-          <CursorEffectsPanel />
-          <ErrorBoundary label="CursorEffects" fallback={null}><CursorEffects /></ErrorBoundary>
-          <ErrorBoundary label="GhostChatbot" fallback={null}><GhostChatbot /></ErrorBoundary>
+          <ErrorBoundary label="SmartCursor" fallback={null}><SmartCursor /></ErrorBoundary>
+          <ErrorBoundary label="ChatAssistant" fallback={null}><ChatAssistant /></ErrorBoundary>
         </div>
       )}
     </>
