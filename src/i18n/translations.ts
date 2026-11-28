@@ -15,19 +15,19 @@ export const translations: Record<string, Record<string, string>> = {
     'hero.downloadCV': '[ Download my CV ]',
 
     // About
-    'about.title': 'ABOUT ME',
-    'about.subtitle': 'Hacking Reality, One Line at a Time',
+    'about.title': 'About',
+    'about.subtitle': 'I like software that people can trust.',
     'about.highlight.fullstack.title': 'Full-Stack Development',
-    'about.highlight.fullstack.desc': 'Building scalable web applications with modern frameworks and best practices',
+    'about.highlight.fullstack.desc': 'React, TypeScript and Node.js apps, from the database rules to the last pixel.',
 
     // Skills
-    'skills.title': 'SKILLS & EXPERTISE',
+    'skills.title': 'Skills',
     'skills.category.frontend': 'Frontend',
     'skills.category.devops': 'DevOps & Cloud',
 
     // Projects
-    'projects.title': 'FEATURED PROJECTS',
-    'projects.subtitle': 'Building the future with code, security, and innovation',
+    'projects.title': 'Projects',
+    'projects.subtitle': 'Things I have built, shipped or competed with.',
     'projects.filter.all': 'All',
     'projects.filter.webapps': 'Web Apps',
     'projects.filter.security': 'Security',
@@ -38,28 +38,28 @@ export const translations: Record<string, Record<string, string>> = {
     'projects.live': 'Live',
 
     // Services
-    'services.title': 'SERVICES',
+    'services.title': 'Services',
     'services.webdev.title': 'Web Development',
 
     // Timeline
-    'timeline.title': 'MY JOURNEY',
+    'timeline.title': 'Journey',
     'timeline.education': 'education',
     'timeline.work': 'work',
     'timeline.achievement': 'achievement',
 
     // Blog
-    'blog.title': 'BLOG & INSIGHTS',
-    'blog.subtitle': 'Thoughts on tech, security, and building the future',
+    'blog.title': 'Writing',
+    'blog.subtitle': 'Notes on what I build and what I learn.',
     'blog.readMore': 'Read More',
     'blog.viewAll': 'View All Posts',
 
     // Testimonials
-    'testimonials.title': 'TESTIMONIALS',
+    'testimonials.title': 'Kind words',
     'testimonials.subtitle': 'Words from people I\'ve worked with',
 
     // Contact
-    'contact.title': 'GET IN TOUCH',
-    'contact.subtitle': "Let's build something amazing together",
+    'contact.title': 'Contact',
+    'contact.subtitle': 'Internships, collaborations or a project — I read every message.',
     'contact.connect': "Let's Connect",
     'contact.email': 'Email',
     'contact.phone': 'Phone',
@@ -92,11 +92,11 @@ export const translations: Record<string, Record<string, string>> = {
     'hero.stats.cgpa': 'CGPA (out of 4.00)',
     'hero.stats.graduating': 'Expected graduation',
     'about.description1': 'I\'m a final-year B.Sc. Software Engineering student at Daffodil International University (graduating December 2026). I like turning ideas into working software — from SaaS platforms and encrypted messaging to tools that help people measure land or study numerical methods.',
-    'about.description2': 'I\'ve led teams through hackathons and project courses, and I\'m writing my undergraduate thesis on deepfake detection with a lightweight CNN. Outside of code I solve problems on Codeforces and keep learning.',
+    'about.description2': 'I\'ve led teams through hackathons and project courses. My undergraduate thesis, LiteForensicNet, is a lightweight deepfake detector built around a careful audit of its own dataset. Outside of code I solve problems on Codeforces and keep learning.',
     'about.highlight.security.title': 'Secure Development',
     'about.highlight.security.desc': 'Access rules, input validation and encryption-minded design in the apps I build.',
     'about.highlight.ai.title': 'AI Research',
-    'about.highlight.ai.desc': 'Undergraduate thesis on deepfake detection with a lightweight CNN.',
+    'about.highlight.ai.desc': 'LiteForensicNet: a 50.7K-parameter deepfake detector that reached 0.997 AUC on unseen scenes.',
     'about.highlight.leadership.title': 'Team Leadership',
     'about.highlight.leadership.desc': 'Led teams through hackathons, academic presentations and project courses.',
     'skills.category.languages': 'Languages',
@@ -116,13 +116,23 @@ export const translations: Record<string, Record<string, string>> = {
     'blog.empty': 'I\'m writing my first posts — notes on secure web development, my thesis and the projects above.',
     'testimonials.empty': 'Testimonials will appear here once people I\'ve worked with share a few words.',
     'contact.description': 'Have a project, an internship or a collaboration in mind? Send a message — I read everything.',
-    'contact.secure': '> Your message goes straight to me_',
+    'contact.secure': 'Your message goes straight to me_',
     'contact.sending': 'Sending…',
     'contact.sent': 'Message sent! I\'ll get back to you soon.',
     'contact.failed': 'Could not send right now — your email app will open instead.',
     'contact.resume': 'Résumé',
     'footer.description': 'Software Engineering student building full-stack web apps.',
     'nav.cv': 'CV',
+    'nav.research': 'Research',
+    'research.kicker': 'Research',
+    'research.title': 'Small models, honest numbers',
+    'research.subtitle': 'My thesis on deepfake detection, plus the work still on the bench. Every figure here comes from the thesis and can be checked on the research site.',
+    'research.visitSite': 'Open the research site',
+    'research.pipeline': 'Six stages, each frozen before the next',
+    'timeline.research': 'research',
+    'footer.closing': 'Thanks for scrolling this far.',
+    'footer.headline': 'Let’s build something that holds up.',
+    'footer.scenes': 'Change the scene',
   },
 
   bn: {
@@ -142,7 +152,7 @@ export const translations: Record<string, Record<string, string>> = {
 
     // About
     'about.title': 'আমার সম্পর্কে',
-    'about.subtitle': 'এক লাইনে বাস্তবতা হ্যাকিং',
+    'about.subtitle': 'আমি এমন সফটওয়্যার বানাতে চাই যার ওপর মানুষ ভরসা করতে পারে।',
     'about.highlight.fullstack.title': 'ফুল-স্ট্যাক ডেভেলপমেন্ট',
     'about.highlight.fullstack.desc': 'আধুনিক ফ্রেমওয়ার্ক এবং সর্বোত্তম অনুশীলনের সাথে স্কেলেবল ওয়েব অ্যাপ্লিকেশন তৈরি',
 
@@ -242,13 +252,23 @@ export const translations: Record<string, Record<string, string>> = {
     'blog.empty': 'আমি আমার প্রথম লেখাগুলো তৈরি করছি — নিরাপদ ওয়েব ডেভেলপমেন্ট, আমার থিসিস ও উপরের প্রজেক্টগুলো নিয়ে নোট।',
     'testimonials.empty': 'যাদের সাথে কাজ করেছি তারা কয়েকটি কথা শেয়ার করলে সেগুলো এখানে দেখা যাবে।',
     'contact.description': 'কোনো প্রজেক্ট, ইন্টার্নশিপ বা সহযোগিতার কথা ভাবছেন? একটি বার্তা পাঠান — আমি সব পড়ি।',
-    'contact.secure': '> আপনার বার্তা সরাসরি আমার কাছে আসবে_',
+    'contact.secure': 'আপনার বার্তা সরাসরি আমার কাছে আসবে_',
     'contact.sending': 'পাঠানো হচ্ছে…',
     'contact.sent': 'বার্তা পাঠানো হয়েছে! শীঘ্রই উত্তর দেব।',
     'contact.failed': 'এখন পাঠানো যায়নি — তার বদলে আপনার ইমেইল অ্যাপ খুলবে।',
     'contact.resume': 'রেজ্যুমে',
     'footer.description': 'সফটওয়্যার ইঞ্জিনিয়ারিং-এর শিক্ষার্থী, ফুল-স্ট্যাক ওয়েব অ্যাপ বানাচ্ছি।',
     'nav.cv': 'সিভি',
+    'nav.research': 'গবেষণা',
+    'research.kicker': 'গবেষণা',
+    'research.title': 'ছোট মডেল, সৎ ফলাফল',
+    'research.subtitle': 'ডিপফেক শনাক্তকরণ নিয়ে আমার থিসিস আর চলমান কাজগুলো। প্রতিটি সংখ্যা থিসিস থেকে নেওয়া, রিসার্চ সাইটে মিলিয়ে দেখা যায়।',
+    'research.visitSite': 'রিসার্চ সাইট দেখুন',
+    'research.pipeline': 'ছয়টি ধাপ, প্রতিটি পরেরটার আগে চূড়ান্ত',
+    'timeline.research': 'গবেষণা',
+    'footer.closing': 'এতদূর স্ক্রল করার জন্য ধন্যবাদ।',
+    'footer.headline': 'চলুন এমন কিছু বানাই যা টিকে থাকে।',
+    'footer.scenes': 'দৃশ্য বদলান',
   },
 
   // Arabic
