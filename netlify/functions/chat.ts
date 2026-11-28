@@ -1,7 +1,10 @@
 import { SYSTEM_PROMPT } from './_lib/persona';
 import { clientIp, cleanText, json, originOk, rateLimited, readJson } from './_lib/http';
 
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+// llama-3.3-70b-versatile was shut down by Groq on 16 Aug 2026 — that is why the chat returned 502.
+// Tried in order; set GROQ_MODEL in Netlify to put your own choice first.
+const MODELS = [process.env.GROQ_MODEL, 'openai/gpt-oss-120b', 'qwen/qwen3.6-27b', 'openai/gpt-oss-20b']
+  .filter((m, i, a): m is string => !!m && a.indexOf(m) === i);
 const MAX_TURNS = 8;          // how much history we forward
 const MAX_CHARS = 600;        // per message
 const MAX_BODY = 12_000;      // bytes
@@ -28,28 +31,36 @@ export default async (request: Request): Promise<Response> => {
   }
   if (history[history.length - 1].role !== 'user') return json(400, { error: 'Invalid request' });
 
-  try {
-    const upstream = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model: GROQ_MODEL,
-        messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...history],
-        max_tokens: 300,
-        temperature: 0.6,
-      }),
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (!upstream.ok) {
-      console.error('groq upstream status', upstream.status);
-      return json(502, { error: 'The assistant is unavailable right now.' });
+  const messages = [{ role: 'system', content: SYSTEM_PROMPT }, ...history];
+  for (const model of MODELS) {
+    try {
+      const upstream = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+        body: JSON.stringify({
+          model,
+          messages,
+          max_completion_tokens: 900,
+          temperature: 0.6,
+          // gpt-oss models think first; keep it short and never send the reasoning to the visitor.
+          ...(model.startsWith('openai/') ? { reasoning_effort: 'low', include_reasoning: false } : {}),
+        }),
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (upstream.status === 401 || upstream.status === 403) {
+        console.error('groq auth failed — check GROQ_API_KEY', upstream.status);
+        return json(502, { error: 'The assistant is unavailable right now.' });
+      }
+      if (!upstream.ok) {
+        console.error('groq upstream status', model, upstream.status);
+        continue; // model retired, rate-limited or rejected a parameter: try the next one
+      }
+      const data = (await upstream.json()) as { choices?: { message?: { content?: string } }[] };
+      const reply = data.choices?.[0]?.message?.content?.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+      if (reply) return json(200, { reply });
+    } catch (err) {
+      console.error('chat error', model, err instanceof Error ? err.message : err);
     }
-    const data = (await upstream.json()) as { choices?: { message?: { content?: string } }[] };
-    const reply = data.choices?.[0]?.message?.content?.trim();
-    if (!reply) return json(502, { error: 'The assistant is unavailable right now.' });
-    return json(200, { reply });
-  } catch (err) {
-    console.error('chat error', err instanceof Error ? err.message : err);
-    return json(502, { error: 'The assistant is unavailable right now.' });
   }
+  return json(502, { error: 'The assistant is unavailable right now.' });
 };
