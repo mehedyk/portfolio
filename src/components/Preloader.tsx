@@ -7,7 +7,7 @@ const preloaderWords = [
   'Hello',
   'Bonjour',
   'Ciao',
-  'Olà',
+  'Olá',
   'سلام',
   'やあ',
   'Hallå',
@@ -89,7 +89,8 @@ export const Preloader = ({ isLoading }: PreloaderProps) => {
                 className="flex items-center gap-2"
                 style={{
                   color: 'hsl(var(--background))',
-                  fontFamily: "'JetBrains Mono Variable', monospace",
+                  fontFamily: "'Fraunces Variable', Georgia, serif",
+                  fontStyle: 'italic',
                   fontSize: 'clamp(1.5rem, 4vw, 2.5rem)',
                 }}
                 variants={wordFade}
