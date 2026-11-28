@@ -6,7 +6,7 @@
 @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes u{to{stroke-dashoffset:0}}@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <polygon class="h" points="12,40 28,40 36,54 28,68 12,68 4,54" fill="none" stroke="#c6ff3d" stroke-width="2"/>
-<text class="k" x="52" y="34" font-family="'JetBrains Mono','Cascadia Code',Consolas,monospace" font-size="13" fill="#c6ff3d" letter-spacing="4">09</text>
+<text class="k" x="52" y="34" font-family="'JetBrains Mono','Cascadia Code',Consolas,monospace" font-size="13" fill="#c6ff3d" letter-spacing="4">08</text>
 <text class="t" x="50" y="68" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="36" font-weight="700" fill="#f4f7fb">Structure</text>
 <text class="s" x="279" y="68" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="20" fill="#8b98a5">where things live</text>
 <path class="u" d="M52 84H281" stroke="#c6ff3d" stroke-width="3" stroke-linecap="round"/>

@@ -69,7 +69,7 @@ const Admin = () => (
       {!PUBLISHABLE_KEY ? (
         <p className="py-24 text-center text-muted-foreground">Admin isn't configured (missing VITE_CLERK_PUBLISHABLE_KEY).</p>
       ) : (
-        <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/admin">
+        <ClerkProvider publishableKey={PUBLISHABLE_KEY} afterSignOutUrl="/hero">
           <Show when="signed-out"><div className="flex justify-center py-12"><SignIn routing="hash" /></div></Show>
           <Show when="signed-in"><Dashboard /></Show>
         </ClerkProvider>

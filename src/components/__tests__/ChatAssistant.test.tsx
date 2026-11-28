@@ -26,4 +26,11 @@ describe('ChatAssistant', () => {
     expect(screen.getByText('Knowledge Base')).toBeInTheDocument();
     vi.unstubAllGlobals();
   });
+
+  it('the ghost is just for play: poking it does not open the chat', () => {
+    render(<ChatAssistant />);
+    fireEvent.click(screen.getByRole('button', { name: /poke the ghost/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /open chat/i })).toBeInTheDocument();
+  });
 });
