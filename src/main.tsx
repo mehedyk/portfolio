@@ -1,14 +1,16 @@
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/space-grotesk';
+// Self-hosted fonts: Bricolage Grotesque (headings), Fraunces (serif accents), Geist (body), JetBrains Mono (code bits).
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 import '@fontsource-variable/jetbrains-mono';
-import '@fontsource/orbitron/400.css';
-import '@fontsource/orbitron/700.css';
-import '@fontsource/orbitron/900.css';
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
 import App from './App.tsx';
 import './index.css';
 import { printGreeting } from './lib/greeting';
+import { installGuard } from './lib/guard';
 
 printGreeting();
+installGuard();
 createRoot(document.getElementById('root')!).render(<App />);
