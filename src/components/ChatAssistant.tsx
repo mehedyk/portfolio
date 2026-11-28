@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Trash2 } from 'lucide-react';
+import { X, Send, Trash2, Sparkles } from 'lucide-react';
 import { Ghost } from '@/components/Ghost';
 import { SITE, API } from '@/config/site';
 import { PROJECTS } from '@/data/projectsData';
@@ -13,7 +13,7 @@ const FALLBACK_KB: Record<string, string> = {
   about:
     'S.M. Mehedy Kawser is a final-year B.Sc. Software Engineering student at Daffodil International University in Dhaka (graduating December 2026). He builds full-stack web apps and researches lightweight deepfake detection.',
   research:
-    `His undergraduate thesis, ${THESIS.name}, is a 50.7K-parameter deepfake detector that reads four forensic cues instead of colour. It reached 0.997 mean AUC on unseen scenes after an audit removed a bitrate shortcut from the dataset. The thesis, slides and paper draft are on ${THESIS.site.replace('https://', '')}.`,
+    `His undergraduate thesis, ${THESIS.name}, is a 50.7K-parameter deepfake detector that reads four forensic cues instead of colour. It reached 0.997 mean AUC on unseen scenes after an audit removed a bitrate shortcut from the dataset. You can read all about it on ${THESIS.site.replace('https://', '')}.`,
   projects:
     `A few of his projects: Portfolio Maker (capstone SaaS), Sirr (end-to-end encrypted chat), Fard Vault (zero-knowledge password manager), LandTech fraud detection, Prohori (mobile-wallet scam shield) and the Numerical Analysis Workbench. ${PROJECTS.length} projects in total — see the Projects section.`,
   tech: 'His stack: React, Next.js, TypeScript, Node.js, MongoDB, PostgreSQL, Supabase, Python, Java, C/C++, PHP and Tailwind CSS. He deploys on Vercel, Netlify and Railway.',
@@ -82,8 +82,25 @@ export const ChatAssistant = () => {
 
   return (
     <>
-      {/* The ghost is always on the page; clicking it opens the chat. */}
-      <Ghost open={open} onOpen={() => setOpen(true)} />
+      {/* The ghost is just for fun; the fixed button below is the way into the chat. */}
+      <Ghost open={open} />
+
+      <AnimatePresence>
+        {!open && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
+            transition={{ delay: 0.4 }}
+            onClick={() => setOpen(true)}
+            aria-label="Open chat"
+            data-cursor-label="ask AI"
+            className="ai-fab fixed bottom-5 right-5 z-50 flex h-14 items-center gap-2 rounded-full bg-primary pl-4 pr-5 font-medium text-primary-foreground shadow-xl"
+          >
+            <Sparkles className="h-5 w-5" aria-hidden="true" />
+            <span className="text-sm">Ask AI</span>
+          </motion.button>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {open && (
