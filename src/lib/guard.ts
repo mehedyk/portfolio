@@ -10,14 +10,14 @@
  * - DevTools / view-source / save shortcuts off
  * - Image dragging off
  * - When DevTools looks docked open, the page blurs until it is closed
- * Skipped in development and on /admin.
+ * Skipped in development and on the admin panel (/hero).
  */
 const isField = (el: EventTarget | null) =>
   el instanceof HTMLElement && !!el.closest('input, textarea, [contenteditable="true"]');
 
 export function installGuard(): void {
   if (!import.meta.env.PROD || typeof window === 'undefined') return;
-  if (location.pathname.startsWith('/admin')) return;
+  if (location.pathname.startsWith('/hero')) return;
 
   document.addEventListener('contextmenu', (e) => { if (!isField(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', (e) => { if (e.target instanceof HTMLImageElement) e.preventDefault(); });
