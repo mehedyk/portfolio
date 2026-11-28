@@ -19,7 +19,7 @@
     <ellipse cx="38" cy="30" rx="10" ry="6" fill="#fff" opacity=".75" transform="rotate(-25 38 30)"/>
     <circle class="sp" cx="96" cy="18" r="2.5" fill="#c6ff3d"/><circle class="sp sp2" cx="2" cy="46" r="2" fill="#fff"/>
   </g>
-  <g class="bub"><rect x="352" y="46" width="150" height="34" rx="14" fill="#161b22" stroke="#30363d"/><text x="427" y="68" text-anchor="middle" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="14" fill="#f4f7fb">ask me anything</text></g>
+  <g class="bub"><rect x="352" y="46" width="80" height="34" rx="14" fill="#161b22" stroke="#30363d"/><text x="392" y="68" text-anchor="middle" font-family="'Segoe UI','Inter',Helvetica,Arial,sans-serif" font-size="14" fill="#f4f7fb">boo!</text></g>
 </g></g>
-<text x="24" y="34" font-family="'JetBrains Mono','Cascadia Code',Consolas,monospace" font-size="12" fill="#8b98a5">ghost.tsx — no eyes, always around, opens the AI chat</text>
+<text x="24" y="34" font-family="'JetBrains Mono','Cascadia Code',Consolas,monospace" font-size="12" fill="#8b98a5">ghost.tsx — no eyes, just for fun · poke it</text>
 </svg>
