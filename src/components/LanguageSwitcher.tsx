@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useLanguageStore, languages } from '@/stores/languageStore';
+import { useLanguageStore } from '@/stores/languageStore';
 import {
   Tooltip,
   TooltipContent,
@@ -16,7 +16,6 @@ export const LanguageSwitcher = () => {
     setLanguage(language === 'en' ? 'bn' : 'en');
   };
 
-  const currentLang = languages.find(l => l.code === language);
 
   return (
     <Tooltip>
@@ -26,9 +25,11 @@ export const LanguageSwitcher = () => {
             variant="ghost"
             size="icon"
             onClick={toggleLanguage}
+            aria-label={language === 'en' ? 'Switch to Bangla' : 'Switch to English'}
             className="relative group"
           >
-            <span className="text-lg">{currentLang?.flag || '🌐'}</span>
+            {/* Text, not flag emoji: Windows has no flag glyphs and showed a bare "GB". */}
+            <span className="font-mono text-xs font-semibold">{language === 'bn' ? 'বাং' : 'EN'}</span>
             <Globe className="w-3 h-3 absolute -bottom-0.5 -right-0.5 text-primary opacity-70" />
           </Button>
         </motion.div>
