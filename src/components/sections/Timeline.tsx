@@ -38,7 +38,7 @@ export const Timeline = () => {
                 </span>
                 <Card className="p-5 backdrop-blur-cyber border-primary/30 hover:border-primary hover:border-glow transition-all">
                   <p className="text-xs font-mono uppercase tracking-widest text-primary">
-                    {event.year} · {t(`timeline.${event.kind === 'research' ? 'education' : event.kind}`)}
+                    {event.year} · {t(`timeline.${event.kind}`)}
                   </p>
                   <h3 className="mt-1 text-lg font-heading">{event.title}</h3>
                   <p className="text-sm text-muted-foreground font-ui">{event.organization}</p>
