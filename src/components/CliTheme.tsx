@@ -24,9 +24,8 @@ const SECTIONS = [
   { id: 'timeline', label: 'Timeline' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
+  { id: 'research', label: 'Research' },
   { id: 'services', label: 'Services' },
-  { id: 'blog', label: 'Blog' },
-  { id: 'testimonials', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -191,12 +190,15 @@ export const CliTheme = () => {
       const section = trimmed.split(' ')[1];
       const target = SECTIONS.find((s) => s.id === section);
       if (target) {
-        const el = document.getElementById(target.id);
-        el?.scrollIntoView({ behavior: 'smooth' });
+        // The sections only exist in the graphical themes: leave the terminal, then scroll there.
         setHistory((prev) => [
           ...prev,
-          { command: cmd, output: [`Navigating to ${target.label}...`, ''] },
+          { command: cmd, output: [`Opening ${target.label} in the graphical view...`, ''] },
         ]);
+        window.setTimeout(() => {
+          useThemeStore.getState().setTheme('fard');
+          window.setTimeout(() => document.getElementById(target.id)?.scrollIntoView({ behavior: 'smooth' }), 350);
+        }, 400);
       } else {
         setHistory((prev) => [
           ...prev,
