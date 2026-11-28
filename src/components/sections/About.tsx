@@ -45,7 +45,7 @@ export const About = () => {
           </figure>
 
           <div className="space-y-6 text-center md:text-left">
-            <h3 className="text-3xl font-heading text-primary">{t('about.subtitle')}</h3>
+            <h3 className="text-3xl md:text-4xl font-serif italic text-primary">{t('about.subtitle')}</h3>
             <p className="text-lg text-muted-foreground font-body leading-relaxed">{t('about.description1')}</p>
             <p className="text-lg text-muted-foreground font-body leading-relaxed">{t('about.description2')}</p>
             <ul className="flex flex-wrap gap-3 pt-2 justify-center md:justify-start">
@@ -62,28 +62,11 @@ export const About = () => {
           </div>
         </motion.div>
 
-        <motion.figure
-          initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.6 }}
-          className="mx-auto mb-16 max-w-xl"
-        >
-          <div className="overflow-hidden rounded-2xl border border-primary/30 border-glow aspect-[4/3]">
-            <img
-              src="/images/presenting-480.webp"
-              srcSet="/images/presenting-480.webp 480w, /images/presenting-960.webp 960w"
-              sizes="(min-width: 640px) 576px, 90vw"
-              alt="Mehedy presenting a code walkthrough in front of a projector"
-              loading="lazy" decoding="async" width={960} height={950}
-              className="h-full w-full object-cover" style={{ objectPosition: '50% 20%' }}
-            />
-          </div>
-          <figcaption className="mt-3 text-center text-sm text-muted-foreground font-ui">Technical presentation</figcaption>
-        </motion.figure>
-
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {highlights.map((item, index) => (
             <motion.div
               key={item.titleKey}
-              initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
+              initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
             >
               <Card className="p-6 h-full backdrop-blur-cyber border-primary/30 hover:border-primary transition-all duration-300 hover:border-glow group">
                 <item.icon className="h-12 w-12 text-primary mb-4 group-hover:scale-110 transition-transform" aria-hidden="true" />
