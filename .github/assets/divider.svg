@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="24" viewBox="0 0 1200 24">
+  <style>.run{animation:run 4s linear infinite}@keyframes run{from{transform:translateX(-300px)}to{transform:translateX(1200px)}}</style>
+  <defs>
+    <linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#c6ff3d" stop-opacity="0"/><stop offset=".5" stop-color="#c6ff3d"/><stop offset="1" stop-color="#c6ff3d" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="0" y="11.5" width="1200" height="1" fill="#30363d"/>
+  <rect class="run" x="0" y="10.5" width="300" height="3" rx="1.5" fill="url(#l)"/>
+  <polygon points="594,6 606,6 611,12 606,18 594,18 589,12" fill="#0d1117" stroke="#c6ff3d" stroke-width="1.4"/>
+</svg>
