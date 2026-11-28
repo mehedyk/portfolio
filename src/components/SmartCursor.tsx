@@ -24,6 +24,7 @@ const SECTION: Record<string, { shape: ShapeId; name: string; spin: number }> = 
   testimonials: { shape: 'triangle', name: 'kind words', spin: 0.3 },
   contact: { shape: 'pill', name: 'contact', spin: 0 },
   footer: { shape: 'orb', name: 'goodbye', spin: 0 },
+  'not-found': { shape: 'orb', name: 'lost?', spin: 0 },
 };
 const INTERACTIVE = 'a, button, [role="button"], summary, label, select, [data-cursor-label]';
 const TEXT_FIELD = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]), textarea, [contenteditable="true"]';
