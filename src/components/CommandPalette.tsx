@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Terminal, Home, User, CalendarDays, Zap, Briefcase, Wrench, BookOpen, MessageSquare, Mail, FileDown, Github, Linkedin } from 'lucide-react';
+import { Terminal, Home, User, CalendarDays, Zap, Briefcase, Wrench, BookOpen, MessageSquare, Mail, FileDown, Github, Linkedin, FlaskConical } from 'lucide-react';
 import { SITE } from '@/config/site';
 import {
   CommandDialog,
@@ -17,6 +16,7 @@ const sections = [
   { id: 'timeline', label: 'Journey', icon: CalendarDays },
   { id: 'skills', label: 'Skills', icon: Zap },
   { id: 'projects', label: 'Projects', icon: Briefcase },
+  { id: 'research', label: 'Research', icon: FlaskConical },
   { id: 'services', label: 'Services', icon: Wrench },
   { id: 'blog', label: 'Blog', icon: BookOpen },
   { id: 'testimonials', label: 'Testimonials', icon: MessageSquare },
@@ -25,6 +25,7 @@ const sections = [
 
 const actions = [
   { label: 'Download CV', icon: FileDown, href: SITE.cvUrl, download: true },
+  { label: 'Research site (LiteForensicNet)', icon: FlaskConical, href: SITE.researchUrl, download: false },
   { label: 'GitHub', icon: Github, href: SITE.social.github, download: false },
   { label: 'LinkedIn', icon: Linkedin, href: SITE.social.linkedin, download: false },
 ];
@@ -52,19 +53,6 @@ export const CommandPalette = () => {
 
   return (
     <>
-      {/* Trigger Button */}
-      <motion.button
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1 }}
-        onClick={() => setOpen(true)}
-        className="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center border-glow-intense hover:scale-110 transition-transform shadow-2xl"
-        whileHover={{ rotate: 180 }}
-        aria-label="Open quick navigation (Ctrl+K)"
-      >
-        <Terminal className="w-6 h-6" aria-hidden="true" />
-      </motion.button>
-
       {/* Command Dialog */}
       <CommandDialog open={open} onOpenChange={setOpen}>
         <div className="border-b border-primary/20 px-4 py-3 flex items-center gap-2">
