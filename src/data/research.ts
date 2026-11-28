@@ -4,7 +4,6 @@
  */
 const BASE = 'https://liteforensicnetbymehedyk.vercel.app';
 
-export interface ResearchDoc { label: string; note: string; href: string }
 export interface ResearchMetric { value: string; label: string; hint?: string }
 
 export const THESIS = {
@@ -37,11 +36,6 @@ export const THESIS = {
   ] satisfies ResearchMetric[],
   cues: ['Error level analysis', 'SRM noise residual', 'Blending boundary', 'Block-DCT energy'],
   pipeline: ['Generate', 'Audit', 'Train', 'Compare', 'Draw', 'Verify'],
-  docs: [
-    { label: 'Thesis', note: 'Five chapters + appendices', href: `${BASE}/docs/thesis.pdf` },
-    { label: 'Defense slides', note: 'The 12-minute talk', href: `${BASE}/docs/slides.pdf` },
-    { label: 'Paper draft', note: 'Manuscript in preparation', href: `${BASE}/docs/paper.pdf` },
-  ] satisfies ResearchDoc[],
 } as const;
 
 export interface ResearchItem { title: string; status: string; body: string; tags: string[] }
