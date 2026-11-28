@@ -11,11 +11,18 @@
   targetPort = 5173
   port = 8888
 
-# Single-page app fallback. Functions live under /.netlify/functions/* and are matched before this rule.
+# Single-page app routing. Real files (assets, images, CV) and /.netlify/functions/* are served first.
+# The app's real pages get a 200; every other path gets the app's 404 page WITH a real 404 status,
+# so search engines don't index typo URLs as copies of the home page.
+[[redirects]]
+  from = "/hero"
+  to = "/index.html"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
+  status = 404
 
 # ───────────────────────── Headers ─────────────────────────
 [[headers]]
@@ -45,8 +52,8 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# The admin page is not for search engines
+# The admin panel (/hero) is not for search engines
 [[headers]]
-  for = "/admin"
+  for = "/hero"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
